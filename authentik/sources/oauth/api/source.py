@@ -126,6 +126,7 @@ class OAuthSourceSerializer(SourceSerializer):
             "authorization_url",
             "access_token_url",
             "profile_url",
+            "identifier_field",
             "pkce",
             "consumer_key",
             "consumer_secret",
@@ -143,6 +144,7 @@ class OAuthSourceSerializer(SourceSerializer):
             "authorization_url": {"allow_blank": True},
             "access_token_url": {"allow_blank": True},
             "profile_url": {"allow_blank": True},
+            "identifier_field": {"allow_blank": True},
         }
 
 
@@ -172,6 +174,7 @@ class OAuthSourceFilter(FilterSet):
             "authorization_url",
             "access_token_url",
             "profile_url",
+            "identifier_field",
             "consumer_key",
             "additional_scopes",
         ]

@@ -4,6 +4,8 @@ title: Source property mappings
 
 Source property mappings allow you to modify or gather extra information from sources.
 
+Source property mappings do not determine the unique upstream identifier for a source connection. For sources that support configuring that identifier directly, such as the generic OAuth/OpenID Connect source, use the source's own identifier setting instead.
+
 This page is an overview of how property mappings work. For information about specific protocol, please refer to each protocol page:
 
 - [Kerberos](../protocols/kerberos/#kerberos-source-property-mappings)

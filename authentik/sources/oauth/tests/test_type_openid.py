@@ -46,6 +46,26 @@ class TestTypeOpenID(TestCase):
         self.assertEqual(ak_context["email"], OPENID_USER["email"])
         self.assertEqual(ak_context["name"], OPENID_USER["name"])
 
+    def test_identifier_field_defaults_to_sub(self):
+        callback = OpenIDConnectOAuth2Callback(request=self.factory.get("/"))
+        callback.source = self.source
+        self.assertEqual(callback.get_user_id(OPENID_USER), OPENID_USER["sub"])
+
+    def test_identifier_field_can_be_overridden(self):
+        self.source.identifier_field = "id"
+        callback = OpenIDConnectOAuth2Callback(request=self.factory.get("/"))
+        callback.source = self.source
+        self.assertEqual(
+            callback.get_user_id({"id": 91948, "email": OPENID_USER["email"]}),
+            "91948",
+        )
+
+    def test_identifier_field_missing_returns_none(self):
+        self.source.identifier_field = "id"
+        callback = OpenIDConnectOAuth2Callback(request=self.factory.get("/"))
+        callback.source = self.source
+        self.assertIsNone(callback.get_user_id(OPENID_USER))
+
     @Mocker()
     def test_userinfo(self, mock: Mocker):
         """Test userinfo API call"""

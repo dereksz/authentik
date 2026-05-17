@@ -10,6 +10,7 @@ This source allows users to enroll themselves with an external OAuth-based Ident
 - Authorization URL: This value will be provided by the provider.
 - Access Token URL: This value will be provided by the provider.
 - Profile URL: This URL is called by authentik to retrieve user information upon successful authentication.
+- Identifier Field: Field from the user profile response used as the unique upstream identifier. For standards-compliant OpenID Connect providers this is usually `sub`. For some generic OAuth or Laravel-style profile endpoints this may be `id`.
 - Consumer key/Consumer secret: These values will be provided by the provider.
 - Scopes: Configure additional scopes to send to the provider.
 
@@ -36,6 +37,8 @@ If the OAuth authentication was started from within an authentik flow and the us
 ## OAuth source property mappings
 
 See the [overview](../../property-mappings/index.md) for information on how property mappings work.
+
+Property mappings are used to populate or transform authentik user and group attributes after the source has identified the upstream account. They do not control which field is used as the unique identifier for the source connection itself; that is configured with the **Identifier Field** setting on the source.
 
 ### Expression data
 

@@ -173,6 +173,25 @@ export class OAuthSourceForm extends BaseSourceForm<OAuthSource> {
                         ${msg("URL used by authentik to get user information.")}
                     </p>
                 </ak-form-element-horizontal>
+                ${this.providerType.name === ProviderTypeEnum.Openidconnect
+                    ? html`<ak-form-element-horizontal
+                          label=${msg("Identifier Field")}
+                          name="identifierField"
+                      >
+                          <input
+                              type="text"
+                              value="${this.instance?.identifierField ?? "sub"}"
+                              class="pf-c-form-control pf-m-monospace"
+                              autocomplete="off"
+                              spellcheck="false"
+                          />
+                          <p class="pf-c-form__helper-text">
+                              ${msg(
+                                  'Field from the user profile response used as the unique upstream identifier. For OpenID Connect providers this is usually "sub". For some generic OAuth or Laravel-style profile endpoints this may be "id".',
+                              )}
+                          </p>
+                      </ak-form-element-horizontal>`
+                    : nothing}
                 ${this.providerType.requestTokenUrl
                     ? html`<ak-form-element-horizontal
                           label=${msg("Request token URL")}

@@ -66,8 +66,12 @@ class OpenIDConnectOAuth2Callback(OAuthCallback):
 
     client_class = OpenIDConnectClient
 
-    def get_user_id(self, info: dict[str, str]) -> str:
-        return info.get("sub", None)
+    def get_user_id(self, info: dict[str, Any]) -> str | None:
+        identifier_field = self.source.identifier_field or "sub"
+        identifier = info.get(identifier_field)
+        if identifier in (None, ""):
+            return None
+        return str(identifier)
 
 
 @registry.register()

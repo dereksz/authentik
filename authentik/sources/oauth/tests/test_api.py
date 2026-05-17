@@ -18,6 +18,14 @@ class TestOAuthSourceAPI(APITestCase):
         )
         self.user = create_test_admin_user()
 
+    def test_retrieve_identifier_field_default(self):
+        self.client.force_login(self.user)
+        res = self.client.get(
+            reverse("authentik_api:oauthsource-detail", kwargs={"slug": self.source.slug})
+        )
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["identifier_field"], "sub")
+
     def test_patch_no_type(self):
         self.client.force_login(self.user)
         res = self.client.patch(
@@ -29,3 +37,15 @@ class TestOAuthSourceAPI(APITestCase):
             },
         )
         self.assertEqual(res.status_code, 200)
+
+    def test_patch_identifier_field(self):
+        self.client.force_login(self.user)
+        res = self.client.patch(
+            reverse("authentik_api:oauthsource-detail", kwargs={"slug": self.source.slug}),
+            {
+                "identifier_field": "id",
+            },
+        )
+        self.assertEqual(res.status_code, 200)
+        self.source.refresh_from_db()
+        self.assertEqual(self.source.identifier_field, "id")

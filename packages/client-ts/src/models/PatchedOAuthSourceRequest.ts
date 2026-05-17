@@ -171,6 +171,12 @@ export interface PatchedOAuthSourceRequest {
      */
     profileUrl?: string | null;
     /**
+     * Field from the user profile response used as the unique upstream identifier. For OpenID Connect providers this is usually "sub". For some generic OAuth or Laravel-style profile endpoints this may be "id".
+     * @type {string}
+     * @memberof PatchedOAuthSourceRequest
+     */
+    identifierField?: string;
+    /**
      * 
      * @type {PKCEMethodEnum}
      * @memberof PatchedOAuthSourceRequest
@@ -257,6 +263,7 @@ export function PatchedOAuthSourceRequestFromJSONTyped(json: any, ignoreDiscrimi
         'authorizationUrl': json['authorization_url'] == null ? undefined : json['authorization_url'],
         'accessTokenUrl': json['access_token_url'] == null ? undefined : json['access_token_url'],
         'profileUrl': json['profile_url'] == null ? undefined : json['profile_url'],
+        'identifierField': json['identifier_field'] == null ? undefined : json['identifier_field'],
         'pkce': json['pkce'] == null ? undefined : PKCEMethodEnumFromJSON(json['pkce']),
         'consumerKey': json['consumer_key'] == null ? undefined : json['consumer_key'],
         'consumerSecret': json['consumer_secret'] == null ? undefined : json['consumer_secret'],
@@ -297,6 +304,7 @@ export function PatchedOAuthSourceRequestToJSONTyped(value?: PatchedOAuthSourceR
         'authorization_url': value['authorizationUrl'],
         'access_token_url': value['accessTokenUrl'],
         'profile_url': value['profileUrl'],
+        'identifier_field': value['identifierField'],
         'pkce': PKCEMethodEnumToJSON(value['pkce']),
         'consumer_key': value['consumerKey'],
         'consumer_secret': value['consumerSecret'],
@@ -307,4 +315,3 @@ export function PatchedOAuthSourceRequestToJSONTyped(value?: PatchedOAuthSourceR
         'authorization_code_auth_method': AuthorizationCodeAuthMethodEnumToJSON(value['authorizationCodeAuthMethod']),
     };
 }
-

@@ -233,6 +233,12 @@ export interface OAuthSource {
      */
     profileUrl?: string | null;
     /**
+     * Field from the user profile response used as the unique upstream identifier. For OpenID Connect providers this is usually "sub". For some generic OAuth or Laravel-style profile endpoints this may be "id".
+     * @type {string}
+     * @memberof OAuthSource
+     */
+    identifierField?: string;
+    /**
      * 
      * @type {PKCEMethodEnum}
      * @memberof OAuthSource
@@ -347,6 +353,7 @@ export function OAuthSourceFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'authorizationUrl': json['authorization_url'] == null ? undefined : json['authorization_url'],
         'accessTokenUrl': json['access_token_url'] == null ? undefined : json['access_token_url'],
         'profileUrl': json['profile_url'] == null ? undefined : json['profile_url'],
+        'identifierField': json['identifier_field'] == null ? undefined : json['identifier_field'],
         'pkce': json['pkce'] == null ? undefined : PKCEMethodEnumFromJSON(json['pkce']),
         'consumerKey': json['consumer_key'],
         'callbackUrl': json['callback_url'],
@@ -388,6 +395,7 @@ export function OAuthSourceToJSONTyped(value?: Omit<OAuthSource, 'pk'|'component
         'authorization_url': value['authorizationUrl'],
         'access_token_url': value['accessTokenUrl'],
         'profile_url': value['profileUrl'],
+        'identifier_field': value['identifierField'],
         'pkce': PKCEMethodEnumToJSON(value['pkce']),
         'consumer_key': value['consumerKey'],
         'additional_scopes': value['additionalScopes'],
@@ -397,4 +405,3 @@ export function OAuthSourceToJSONTyped(value?: Omit<OAuthSource, 'pk'|'component
         'authorization_code_auth_method': AuthorizationCodeAuthMethodEnumToJSON(value['authorizationCodeAuthMethod']),
     };
 }
-

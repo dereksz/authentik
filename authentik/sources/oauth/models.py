@@ -63,6 +63,17 @@ class OAuthSource(NonCreatableType, Source):
         verbose_name=_("Profile URL"),
         help_text=_("URL used by authentik to get user information."),
     )
+    identifier_field = models.CharField(
+        max_length=255,
+        default="sub",
+        blank=True,
+        verbose_name=_("Identifier Field"),
+        help_text=_(
+            'Field from the user profile response used as the unique upstream identifier. '
+            'For OpenID Connect providers this is usually "sub". '
+            'For some generic OAuth or Laravel-style profile endpoints this may be "id".'
+        ),
+    )
     additional_scopes = models.TextField(
         default="", blank=True, verbose_name=_("Additional Scopes")
     )
